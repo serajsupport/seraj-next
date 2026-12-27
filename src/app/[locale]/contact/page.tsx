@@ -2,6 +2,14 @@ import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { RfqForm } from "@/components/rfq-form";
 import { Reveal } from "@/components/reveal";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/contact">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "contact", "/contact");
+}
 
 export default function ContactPage() {
   const t = useTranslations("contact");

@@ -41,6 +41,7 @@ export function RangeScene() {
   const tp = useTranslations("products");
   const tg = useTranslations("grove");
   const tgarden = useTranslations("garden");
+  const talt = useTranslations("seo.alt");
   const [active, setActive] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -64,7 +65,7 @@ export function RangeScene() {
         <div className="range-track absolute top-[60%] left-0 aspect-[21/9] h-[min(193vw,100dvh)] lg:h-[min(111vw,190dvh)]">
           <Image
             src="/media/range-wide.jpg"
-            alt=""
+            alt={talt("rangeWide")}
             fill
             sizes="(min-width: 1024px) 200vw, 170vw"
             className="object-cover"

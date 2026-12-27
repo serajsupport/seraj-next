@@ -3,10 +3,19 @@ import { Link } from "@/i18n/navigation";
 import { FeatureImage } from "@/components/feature-image";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight, FlaskConical } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/quality">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "quality", "/quality");
+}
 
 export default function QualityPage() {
   const t = useTranslations("quality");
   const tc = useTranslations("common");
+  const talt = useTranslations("seo.alt");
   const spotItems = t.raw("spotItems") as string[];
 
   return (
@@ -27,6 +36,7 @@ export default function QualityPage() {
 
           <FeatureImage
             src="/media/saffron-water.jpg"
+            alt={talt("saffronWater")}
             aspect="aspect-[4/3]"
             className="mt-10 lg:hidden"
           />
@@ -61,7 +71,7 @@ export default function QualityPage() {
           </Reveal>
         </div>
 
-        <FeatureImage src="/media/saffron-water.jpg" className="hidden lg:block" />
+        <FeatureImage src="/media/saffron-water.jpg" alt={talt("saffronWater")} className="hidden lg:block" />
       </div>
     </section>
   );

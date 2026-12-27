@@ -3,6 +3,14 @@ import { Link } from "@/i18n/navigation";
 import { PhotoRow } from "@/components/photo-columns";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/how-to-order">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "howToOrder", "/how-to-order");
+}
 
 export default function HowToOrderPage() {
   const t = useTranslations("howToOrder");
@@ -36,9 +44,9 @@ export default function HowToOrderPage() {
                   <span className="font-display text-2xl text-electric-blue">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="mt-3 font-display text-lg font-medium text-ink">
+                  <h3 className="mt-3 font-display text-lg font-medium text-ink">
                     {step.title}
-                  </p>
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {step.body}
                   </p>

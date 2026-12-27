@@ -11,6 +11,7 @@ import { ProductMarquee } from "@/components/product-marquee";
 import { RangeScene } from "@/components/range-scene";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
 const GROVE_SPOTS = [
   "start-[1%] top-[4%] h-40 w-40 md:h-52 md:w-52",
@@ -22,12 +23,20 @@ const GROVE_SPOTS = [
 
 const BOTTOM_FADE = "linear-gradient(to bottom, transparent, #000 48%)";
 
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "home", "");
+}
+
 export default function HomePage() {
   const th = useTranslations("hero");
   const thl = useTranslations("highlights");
   const two = useTranslations("whyOrigin");
   const thw = useTranslations("howItWorksHome");
   const tcb = useTranslations("ctaBand");
+  const talt = useTranslations("seo.alt");
 
   const highlightItems = thl.raw("items") as { title: string; body: string }[];
   const whyParagraphs = two.raw("paragraphs") as string[];
@@ -118,9 +127,9 @@ export default function HomePage() {
                   <span className="font-display text-3xl text-electric-blue">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="mt-3 font-display text-lg font-medium text-ink">
+                  <h3 className="mt-3 font-display text-lg font-medium text-ink">
                     {item.title}
-                  </p>
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                     {item.body}
                   </p>
@@ -133,7 +142,7 @@ export default function HomePage() {
 
       <section className="px-4 pt-24 md:pt-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <FeatureImage src="/media/crocus.jpg" className="mx-auto w-full max-w-md" />
+          <FeatureImage src="/media/crocus.jpg" alt={talt("crocus")} className="mx-auto w-full max-w-md" />
           <Reveal delay={120}>
             <h2 className="text-balance font-display text-3xl font-medium text-ink md:text-4xl">
               {two("heading")}
@@ -170,7 +179,7 @@ export default function HomePage() {
             >
               <Image
                 src="/media/range-wide.jpg"
-                alt=""
+                alt={talt("rangeWide")}
                 fill
                 sizes="(min-width: 1152px) 1152px, 100vw"
                 className="object-cover object-bottom"

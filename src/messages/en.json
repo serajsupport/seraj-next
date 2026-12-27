@@ -261,5 +261,50 @@
       "facebook": "Facebook",
       "youtube": "YouTube"
     }
+  },
+  "seo": {
+    "siteName": "SERAJ",
+    "pages": {
+      "home": {
+        "title": "Afghan Saffron & Nuts Wholesale Supplier | SERAJ",
+        "description": "Bulk Afghan saffron (Herat, Super Negin), wild pistachios, almonds, dried figs and pine nuts for manufacturers, packers and importers. From 1 kg."
+      },
+      "products": {
+        "title": "Bulk Afghan Saffron, Pistachios, Almonds, Figs & Pine Nuts | SERAJ",
+        "description": "Five Afghan crops in bulk: Herat saffron, wild pistachios, almonds, dried figs and chilgoza pine nuts. Raw material only, lab-tested with every lot."
+      },
+      "about": {
+        "title": "About SERAJ, Afghan Origin Exporter in Istanbul",
+        "description": "SERAJ is a small Istanbul export business supplying Afghan saffron, nuts and dried fruit in bulk to manufacturers, packers and importers. Raw material only."
+      },
+      "quality": {
+        "title": "Lab-Tested Afghan Saffron & Nuts, ISO 3632 & Aflatoxin | SERAJ",
+        "description": "Every sample and lot comes with lab analysis: ISO 3632 for saffron (crocin, safranal, picrocrocin, moisture) and aflatoxins for nuts and dried fruit."
+      },
+      "faq": {
+        "title": "Wholesale FAQ: Minimums, Samples, Shipping | SERAJ",
+        "description": "Answers for bulk buyers: 1 kg saffron and 50 kg nut minimums, samples with lab analysis, delivery to your customs, payment terms and EU border checks."
+      },
+      "howToOrder": {
+        "title": "How to Order Afghan Saffron & Nuts in Bulk | SERAJ",
+        "description": "From enquiry to your customs: a sample with lab analysis, quote and proforma, payment by agreement, shipping through Türkiye, with full documents."
+      },
+      "contact": {
+        "title": "Request a Quote, Bulk Afghan Saffron & Nuts | SERAJ",
+        "description": "Tell us the product, grade and quantity you need by form, email or WhatsApp. We usually reply within one working day."
+      }
+    },
+    "alt": {
+      "crocus": "Saffron crocus flowers with red stigmas",
+      "saffronWater": "Saffron threads releasing golden colour in a glass of water",
+      "rangeWide": "Bowls of Afghan dried figs, pistachios, saffron, almonds and pine nuts",
+      "products": {
+        "almonds": "Afghan almond kernels",
+        "pistachios": "Wild Afghan pistachios in shell",
+        "pine-nuts": "Chilgoza pine nuts from Afghanistan's wild forests",
+        "dried-figs": "Whole sun-dried Afghan figs",
+        "saffron": "Herat Super Negin saffron threads, all-red stigma"
+      }
+    }
   }
 }

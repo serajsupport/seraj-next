@@ -23,7 +23,7 @@ export function HowSteps({ steps }: { steps: { title: string; body: string }[] }
               <span className="font-display text-2xl text-electric-blue">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="mt-3 font-display text-base font-medium text-ink">{step.title}</p>
+              <h3 className="mt-3 font-display text-base font-medium text-ink">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{step.body}</p>
             </div>
           </Reveal>

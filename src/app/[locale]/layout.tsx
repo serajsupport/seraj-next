@@ -9,11 +9,13 @@ import {
 } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { JsonLd } from "@/components/json-ld";
+import { CONTACT, SITE_URL, pageMetadata } from "@/lib/seo";
 import "../globals.css";
 
 const fraunces = Fraunces({
@@ -54,11 +56,16 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "SERAJ | Afghan Saffron & Nuts in Bulk, from Herat",
-  description:
-    "Bulk Afghan saffron (Herat, Super Negin), wild pistachios, almonds, dried figs and pine nuts for manufacturers, packers and importers. From 1 kg.",
-};
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    metadataBase: new URL(SITE_URL),
+    applicationName: "SERAJ",
+    ...(await pageMetadata(locale, "home", "")),
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -72,6 +79,32 @@ export default async function RootLayout({
 
   setRequestLocale(locale);
   const dir = locale === "ar" ? "rtl" : "ltr";
+  const tf = await getTranslations({ locale, namespace: "footer" });
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "SERAJ",
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.svg`,
+    description: tf("tagline"),
+    email: CONTACT.email,
+    telephone: CONTACT.phone,
+    founder: { "@type": "Person", name: "Seraj Yaqubi" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Istanbul",
+      addressCountry: "TR",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: CONTACT.email,
+      telephone: CONTACT.phone,
+      availableLanguage: ["English", "Arabic"],
+    },
+    sameAs: CONTACT.sameAs,
+  };
 
   return (
     <html
@@ -88,6 +121,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <JsonLd data={organization} />
         <SmoothScroll />
         <div className="bg-mesh" />
         <div className="bg-grain" />

@@ -2,14 +2,33 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/faq">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "faq", "/faq");
+}
 
 export default function FaqPage() {
   const t = useTranslations("faq");
   const tc = useTranslations("common");
   const items = t.raw("items") as { q: string; a: string }[];
+  const faqData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
   return (
     <section className="px-4 pt-14 pb-24 md:pt-20">
+      <JsonLd data={faqData} />
       <div className="mx-auto max-w-3xl">
         <span className="inline-block rounded-full glass px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink">
           {t("eyebrow")}
@@ -22,7 +41,7 @@ export default function FaqPage() {
           {items.map((item, i) => (
             <Reveal key={i}>
               <div className="lift rounded-[1.75rem] glass-strong p-6 sm:p-7">
-                <p className="font-display text-lg font-medium text-ink">{item.q}</p>
+                <h3 className="font-display text-lg font-medium text-ink">{item.q}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.a}</p>
               </div>
             </Reveal>

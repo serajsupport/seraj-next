@@ -35,6 +35,7 @@ export function ProductStory({ slug }: { slug: string }) {
   const tc = useTranslations("common");
   const tp = useTranslations("products");
   const tg = useTranslations("grove");
+  const talt = useTranslations("seo.alt.products");
   const rtl = useLocale() === "ar";
   const index = PRODUCTS.findIndex((p) => p.slug === slug);
 
@@ -96,7 +97,7 @@ export function ProductStory({ slug }: { slug: string }) {
                   <div className="cine-kenburns absolute inset-0">
                     <Image
                       src={`/products/${product.slug}-start.jpg`}
-                      alt={t("name")}
+                      alt={talt(product.slug)}
                       fill
                       preload
                       quality={90}
@@ -182,6 +183,7 @@ export function ProductStory({ slug }: { slug: string }) {
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <FeatureImage
             src={`/products/${product.slug}-end.jpg`}
+            alt={talt(product.slug)}
             aspect="aspect-[3/4]"
             className="mx-auto w-full max-w-md"
           />
@@ -225,7 +227,7 @@ export function ProductStory({ slug }: { slug: string }) {
           </Reveal>
           <FallingPhoto
             src={`/products/${product.slug}.jpg`}
-            alt={t("name")}
+            alt={talt(product.slug)}
             rotate={4}
             delay={0.1}
             className="w-[230px] lg:w-[320px]"

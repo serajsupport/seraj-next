@@ -3,10 +3,19 @@ import { Link } from "@/i18n/navigation";
 import { FeatureImage } from "@/components/feature-image";
 import { Reveal } from "@/components/reveal";
 import { ArrowUpRight } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/about">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "about", "/about");
+}
 
 export default function AboutPage() {
   const t = useTranslations("about");
   const tc = useTranslations("common");
+  const talt = useTranslations("seo.alt");
   const paragraphs = t.raw("paragraphs") as string[];
 
   return (
@@ -39,7 +48,7 @@ export default function AboutPage() {
           </Link>
         </Reveal>
 
-        <FeatureImage src="/media/crocus.jpg" className="mx-auto w-full max-w-md" />
+        <FeatureImage src="/media/crocus.jpg" alt={talt("crocus")} className="mx-auto w-full max-w-md" />
       </div>
     </section>
   );

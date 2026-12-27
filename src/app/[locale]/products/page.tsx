@@ -1,5 +1,13 @@
 import { useTranslations } from "next-intl";
 import { GroveBrowser } from "@/components/grove-browser";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/products">) {
+  const { locale } = await params;
+  return pageMetadata(locale, "products", "/products");
+}
 
 export default function ProductsPage() {
   const t = useTranslations("products");
